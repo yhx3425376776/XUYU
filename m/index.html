@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="MobileOptimized" content="width=device-width">
+<meta name="HandheldFriendly" content="true">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<meta name="theme-color" content="#0a0a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="序屿">
+<meta name="format-detection" content="telephone=no">
+<title>序屿</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main id="views">
+
+  <!-- ============ 今天 ============ -->
+  <section class="view is-active" id="view-today">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="4" y="27" width="32" height="9" rx="3.6" fill="#2ee6c5"/>
+          <rect x="9" y="16.4" width="22" height="9" rx="3.2" fill="#1fc7b0"/>
+          <rect x="14.5" y="5.8" width="11" height="9" rx="3" fill="#a78bfa"/>
+        </svg>
+        <span>序屿</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-ai" aria-label="AI 对话">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.2 13.6 8l4.8 1.6-4.8 1.6L12 16l-1.6-4.8L5.6 9.6 10.4 8Z"/>
+            <path d="M18 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-theme-quick" aria-label="切换主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M20 13.5A8 8 0 0 1 10.5 4a8.5 8.5 0 1 0 9.5 9.5Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="today-head">
+      <p class="today-week" id="today-week">星期六</p>
+      <h1 class="today-date"><span id="today-day">12</span><small id="today-month">12月</small></h1>
+      <p class="today-greet" id="today-greet">下午好，今天有 0 件事要做</p>
+    </div>
+
+    <div class="stat-row" id="stat-row"></div>
+
+    <div class="next-card" id="next-card" hidden></div>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>今日日程</h2>
+        <button class="text-btn" data-go="schedule">全部</button>
+      </div>
+      <div class="timeline" id="today-events"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>今日待办</h2>
+        <button class="text-btn" data-go="tasks">全部</button>
+      </div>
+      <div class="task-list" id="today-tasks"></div>
+    </section>
+
+    <div class="empty-hero" id="today-empty" hidden>
+      <svg viewBox="0 0 40 40" class="empty-art" aria-hidden="true">
+        <rect x="4" y="27" width="32" height="9" rx="3.6" fill="#2ee6c5" opacity=".9"/>
+        <rect x="9" y="16.4" width="22" height="9" rx="3.2" fill="#1fc7b0" opacity=".6"/>
+        <rect x="14.5" y="5.8" width="11" height="9" rx="3" fill="#a78bfa" opacity=".9"/>
+      </svg>
+      <h3>今天还是空的</h3>
+      <p>先记一件事，或者载入一份示例看看效果。</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" data-new="task">记一件事</button>
+        <button class="btn btn-ghost" id="btn-seed">载入示例</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 日程 ============ -->
+  <section class="view" id="view-schedule">
+    <header class="topbar">
+      <div class="brand"><span class="page-title">日程</span></div>
+      <button class="icon-btn" id="btn-today-jump" aria-label="回到今天">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="cal">
+      <div class="cal-head">
+        <button class="icon-btn sm" id="cal-prev" aria-label="上个月">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+        </button>
+        <button class="cal-title" id="cal-title">2026年12月</button>
+        <button class="icon-btn sm" id="cal-next" aria-label="下个月">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+      <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <div class="day-block">
+      <div class="day-head">
+        <div>
+          <h2 id="day-title">12月12日</h2>
+          <p id="day-sub">星期六 · 2 个日程</p>
+        </div>
+      </div>
+      <div class="timeline" id="day-events"></div>
+      <p class="hint">轻触日程可修改时间与地点</p>
+    </div>
+  </section>
+
+  <!-- ============ 清单 ============ -->
+  <section class="view" id="view-tasks">
+    <header class="topbar">
+      <div class="brand"><span class="page-title">清单</span></div>
+      <div class="seg" id="task-filter">
+        <button class="seg-item is-on" data-filter="open">未完成</button>
+        <button class="seg-item" data-filter="done">已完成</button>
+        <button class="seg-item" data-filter="all">全部</button>
+      </div>
+    </header>
+
+    <div class="task-summary" id="task-summary"></div>
+    <div class="task-groups" id="task-groups"></div>
+    <p class="hint">轻触标记完成 · 长按可编辑或删除</p>
+  </section>
+
+  <!-- ============ 作品集 ============ -->
+  <section class="view" id="view-works">
+    <header class="topbar">
+      <button class="icon-btn" id="works-back" hidden aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+      </button>
+      <div class="brand"><span class="page-title" id="works-title">作品集</span></div>
+      <button class="icon-btn" id="works-site" hidden aria-label="生成展示网站">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 2.4 14.2 0 17M12 3.5c-2.4 2.3-2.4 14.2 0 17"/></svg>
+      </button>
+    </header>
+    <div id="works-body"></div>
+  </section>
+
+  <!-- ============ 我的 ============ -->
+  <section class="view" id="view-me">
+    <header class="topbar">
+      <div class="brand"><span class="page-title">我的</span></div>
+    </header>
+
+    <div class="profile-card" id="profile-card"></div>
+
+    <section class="block">
+      <div class="block-head"><h2>简历</h2><button class="text-btn" id="btn-resume-edit">编辑</button></div>
+      <div class="resume-preview" id="resume-preview"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>工具</h2></div>
+      <div class="setting-list">
+        <button class="setting-row" id="btn-ai-me">
+          <span class="sr-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.6 8l4.8 1.6-4.8 1.6L12 16l-1.6-4.8L5.6 9.6 10.4 8Z"/><path d="M18 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg>
+          </span>
+          <span class="sr-text"><b>AI 对话</b><small>自备 Key，支持 DeepSeek / 通义 / GLM / Kimi / 豆包</small></span>
+          <svg class="sr-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
+        <a class="setting-row" id="btn-download-pc" href="https://yhx3425376776.github.io/XUYU/" target="_blank" rel="noreferrer">
+          <span class="sr-ico down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4.5 16.5v2A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg>
+          </span>
+          <span class="sr-text"><b>下载电脑版</b><small>Windows 安装包 · 无限画布 / 角色大厅 / 网站发布</small></span>
+          <svg class="sr-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>数据</h2></div>
+      <div class="setting-list">
+        <button class="setting-row" id="btn-export">
+          <span class="sr-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+          </span>
+          <span class="sr-text"><b>导出数据</b><small>存成 JSON 文件，可备份或换机</small></span>
+          <svg class="sr-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
+        <button class="setting-row" id="btn-import">
+          <span class="sr-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+          </span>
+          <span class="sr-text"><b>导入数据</b><small>从备份文件恢复</small></span>
+          <svg class="sr-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
+        <button class="setting-row danger" id="btn-clear">
+          <span class="sr-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M7 7l.8 11.2A1.8 1.8 0 0 0 9.6 20h4.8a1.8 1.8 0 0 0 1.8-1.8L17 7"/></svg>
+          </span>
+          <span class="sr-text"><b>清空全部数据</b><small>不可恢复，建议先导出</small></span>
+          <svg class="sr-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>外观</h2></div>
+      <div class="theme-seg" id="theme-seg">
+        <button data-theme-set="light"><span class="sw sw-light"></span>浅色</button>
+        <button data-theme-set="dark"><span class="sw sw-dark"></span>深色</button>
+        <button data-theme-set="auto"><span class="sw sw-auto"></span>跟随系统</button>
+      </div>
+    </section>
+
+    <section class="block about">
+      <div class="about-line"><b>序屿 · 手机版</b><span>v1.2</span></div>
+      <p>数据只保存在这台设备的浏览器里，不上传、不登录。清空浏览器数据前记得先导出。</p>
+      <p class="dim">电脑版有无限画布、框架模板和角色大厅，<a href="https://yhx3425376776.github.io/XUYU/" target="_blank" rel="noreferrer" class="inline-link">去下载 Windows 版 →</a></p>
+    </section>
+  </section>
+
+</main>
+
+<!-- ============ 底部导航 ============ -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab is-on" data-tab="today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>
+    <span>今天</span>
+  </button>
+  <button class="tab" data-tab="schedule">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+    <span>日程</span>
+  </button>
+  <button class="tab" data-tab="tasks">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h3l1 1.5h4"/><rect x="3.5" y="4" width="17" height="16" rx="4" opacity=".35"/><path d="M8 12.5l2.2 2.2L16 9.5"/></svg>
+    <span>清单</span>
+  </button>
+  <button class="tab" data-tab="works">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.5"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.5"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.5"/><path d="M13 16.7h7.5M16.8 13v7.5"/></svg>
+    <span>作品</span>
+  </button>
+  <button class="tab" data-tab="me">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+
+<button class="fab" id="fab" aria-label="新建">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<div id="sheet-root"></div>
+<div id="toast-root"></div>
+
+<!-- ============ AI 对话（全屏浮层） ============ -->
+<div class="page-layer" id="ai-page" hidden>
+  <header class="layer-head">
+    <button class="icon-btn" id="ai-close" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+    </button>
+    <div class="layer-title">
+      <b>序屿 AI</b>
+      <small id="ai-model-label">未配置</small>
+    </div>
+    <button class="icon-btn" id="ai-config" aria-label="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+    </button>
+  </header>
+  <div class="ai-msgs" id="ai-msgs"></div>
+  <div class="ai-inputbar">
+    <textarea id="ai-input" rows="1" placeholder="问点什么…"></textarea>
+    <button id="ai-send" class="ai-send" aria-label="发送">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============ 生成网站（全屏浮层） ============ -->
+<div class="page-layer" id="site-page" hidden>
+  <header class="layer-head">
+    <button class="icon-btn" id="site-close" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+    </button>
+    <div class="layer-title">
+      <b>作品展示网站</b>
+      <small id="site-meta">生成中…</small>
+    </div>
+    <button class="icon-btn" id="site-share" aria-label="分享">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+    </button>
+  </header>
+  <div class="site-preview"><iframe id="site-frame" title="预览"></iframe></div>
+  <div class="site-actions">
+    <button class="btn btn-ghost" id="site-copy">复制代码</button>
+    <button class="btn btn-primary" id="site-download">下载 HTML</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
